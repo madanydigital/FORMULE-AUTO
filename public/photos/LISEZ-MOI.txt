@@ -1,0 +1,9 @@
+Déposez ici les photos du site. Le nom du fichier suffit : rien d'autre à modifier.
+Formats acceptés : .jpg, .jpeg, .png, .webp, .avif (JPG conseillé, moins de 3 Mo).
+
+accueil.jpg   Haut de l'accueil          paysage 3:2, 2400 x 1600 px, sujet centré
+vendre.jpg    Bloc « Vendre »            portrait 4:5, 1200 x 1500 px
+lieu.jpg      Bloc « Venez nous voir »   paysage 3:2, 1800 x 1200 px, l'entrée ou le parc
+
+Véhicules : <identifiant>-1.jpg, <identifiant>-2.jpg...   paysage 3:2, 1800 x 1200 px
+Exemple pour l'identifiant peugeot-208-2020 : peugeot-208-2020-1.jpg (la photo 1 sert de vignette)

@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   FORMULE AUTO FRANCE · LA COUPE FA
+   --------------------------------------------------------------------------
+   Tout vient du logo : le jambage du F est incliné de 31,5° par rapport à la
+   verticale. Une coupe de hauteur h avance donc de h × tan(31,5°) = h × 0,613.
+   --k porte ce rapport : aucune autre inclinaison n'est utilisée sur le site.
+   Contrastes : blanc sur rouge 5,3:1, gris sur blanc 6,6:1, rouge vif sur noir 5,6:1.
+   ========================================================================== */
+@theme {
+  --color-rouge: #d80f20;
+  --color-rouge-fonce: #a80917;
+  --color-rouge-vif: #ff2b3d;
+  --color-noir: #020307;
+  --color-carbone: #14161c;
+  --color-texte: #15171c;
+  --color-gris: #575c66;
+  --color-ligne: #dcdfe4;
+  --color-fond: #f3f4f6;
+  --color-ouvert: #37c871;
+
+  --ease-coupe: cubic-bezier(0.7, 0, 0.15, 1);
+  --ease-pose: cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-titre: var(--font-saira), var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Titres : Saira, largeur 125, italique */
+@utility titre {
+  font-family: var(--font-titre);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+}
+
+:root {
+  --k: 0.613;
+  --entete: 4.25rem;
+  --barre: 4.5rem;
+  /* Attente avant l'arrivée du titre : allongée pendant l'ouverture de l'accueil */
+  --t0: 60ms;
+}
+@media (min-width: 64rem) {
+  :root {
+    --entete: 5.25rem;
+  }
+}
+@media (min-width: 48rem) {
+  :root {
+    --barre: 0px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--entete) + 1.5rem);
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-rouge);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-rouge);
+    outline-offset: 3px;
+  }
+  .sur-noir :focus-visible {
+    outline-color: #fff;
+  }
+  main:focus {
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+/* ==========================================================================
+   LA COUPE
+   ========================================================================== */
+/* Bouton : bord droit coupé. Le fond est porté par les pseudo-éléments pour
+   que le contour de focus ne soit jamais rogné. */
+.btn {
+  --h: 3.375rem;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: var(--h);
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.6rem calc(1.1rem + var(--h) * var(--k)) 0.6rem 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.2s var(--ease-pose);
+}
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fond);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--h) * var(--k)) 100%, 0 100%);
+}
+.btn::after {
+  background: var(--survol);
+  clip-path: polygon(0 0, 0 0, calc(var(--h) * var(--k) * -1) 100%, 0 100%);
+  transition: clip-path 0.38s var(--ease-coupe);
+}
+.btn svg {
+  transition: transform 0.3s var(--ease-pose);
+}
+.btn:active {
+  transform: scale(0.975);
+}
+@media (hover: hover) {
+  .btn:hover::after {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--h) * var(--k)) 100%, 0 100%);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+.btn-rouge {
+  --fond: var(--color-rouge);
+  --survol: var(--color-rouge-fonce);
+  color: #fff;
+}
+.btn-noir {
+  --fond: var(--color-noir);
+  --survol: var(--color-rouge);
+  color: #fff;
+}
+.btn-voile {
+  --fond: rgb(255 255 255 / 0.13);
+  --survol: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.btn-blanc {
+  --fond: #fff;
+  --survol: var(--color-ligne);
+  color: var(--color-noir);
+}
+
+/* Étiquette coupée des deux côtés */
+.etiquette {
+  --h: 2rem;
+  display: inline-flex;
+  height: var(--h);
+  align-items: center;
+  padding-inline: calc(var(--h) * var(--k) + 0.35rem);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  clip-path: polygon(calc(var(--h) * var(--k)) 0, 100% 0, calc(100% - var(--h) * var(--k)) 100%, 0 100%);
+}
+
+/* Bord de section : la couleur du bloc précédent descend, puis remonte par la coupe */
+.bord {
+  --hb: 2rem;
+  position: absolute;
+  inset: -1px 0 auto;
+  height: var(--hb);
+  pointer-events: none;
+  clip-path: polygon(0 0, var(--ou, 62%) 0, calc(var(--ou, 62%) - var(--hb) * var(--k)) 100%, 0 100%);
+}
+@media (min-width: 64rem) {
+  .bord {
+    --hb: 3.5rem;
+  }
+}
+
+/* Cadre photo : coin bas droit et coin haut gauche retirés à l'angle du F */
+.cadre {
+  --c: 3.25rem;
+  clip-path: polygon(
+    calc(var(--c) * var(--k)) 0,
+    100% 0,
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c) * var(--k)) 100%,
+    0 100%,
+    0 var(--c)
+  );
+}
+@media (min-width: 64rem) {
+  .cadre {
+    --c: 6rem;
+  }
+}
+}
+
+/* --- Haut de l'accueil : photo entière, sans coupe ------------------------ */
+.hero-photo {
+  /* Laisse les deux boutons visibles sans défiler */
+  height: clamp(8.25rem, calc(100svh - 32.25rem), 72vw);
+}
+@media (min-width: 48rem) {
+  .hero-photo {
+    height: 46svh;
+  }
+}
+@media (min-width: 64rem) {
+  .hero {
+    /* La hauteur suit la largeur pour que la voiture reste entière */
+    min-height: min(calc(100svh - var(--entete) - 3.5rem), 44vw);
+  }
+  .hero-photo {
+    height: auto;
+  }
+}
+
+/* Acheter / Vendre : deux boutons droits, de même poids */
+.choix {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.choix svg {
+  transition: transform 0.3s var(--ease-pose);
+}
+.choix-acheter {
+  background: var(--color-rouge);
+  color: #fff;
+}
+.choix-vendre {
+  background: #fff;
+  color: var(--color-noir);
+}
+@media (hover: hover) {
+  .choix-acheter:hover {
+    background: var(--color-rouge-fonce);
+  }
+  .choix-vendre:hover {
+    background: var(--color-ligne);
+  }
+  .choix:hover svg {
+    transform: translateX(5px);
+  }
+}
+
+/* --- Cartes véhicule ------------------------------------------------------ */
+.carte {
+  transition:
+    transform 0.4s var(--ease-pose),
+    box-shadow 0.4s var(--ease-pose);
+}
+.reflet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Bande de lumière à l'angle du F */
+  background: linear-gradient(121.5deg, transparent 40%, rgb(255 255 255 / 0.38) 49%, rgb(255 255 255 / 0.1) 55%, transparent 62%);
+  transform: translateX(-100%);
+}
+@media (hover: hover) {
+  .carte:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 26px 44px -26px rgb(2 3 7 / 0.45);
+  }
+  .carte:hover .reflet {
+    transform: translateX(100%);
+    transition: transform 0.8s var(--ease-pose);
+  }
+}
+
+/* ==========================================================================
+   MOUVEMENT
+   Les états « avant » n'existent que sous html[data-anim], posé par le script
+   d'amorce. Sans JavaScript ou avec prefers-reduced-motion, tout est affiché.
+   ========================================================================== */
+@keyframes ligne {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes file {
+  from {
+    clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+    transform: translateX(-14%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Masque de ligne, assez haut pour les accents et large pour l'italique */
+.masque {
+  display: block;
+  overflow: hidden;
+  padding: 0.2em 0.12em 0.12em;
+  margin: -0.2em -0.12em -0.12em;
+}
+.masque > span {
+  display: block;
+}
+.mot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.22em 0.1em 0.14em;
+  margin: -0.22em -0.1em -0.14em;
+}
+.mot > span {
+  display: inline-block;
+}
+
+html[data-anim] {
+  /* Haut de page : au chargement */
+  .entre-ligne > span {
+    animation: ligne 0.45s var(--ease-pose) both;
+    animation-delay: calc(var(--t0) + var(--i, 0) * 50ms);
+  }
+  .entre {
+    animation: monte 0.45s var(--ease-pose) both;
+    animation-delay: calc(var(--t0) + var(--i, 0) * 50ms);
+  }
+
+  /* Au défilement : le moteur ajoute .vu quand l'élément entre à l'écran */
+  .monte {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.6s var(--ease-pose),
+      transform 0.6s var(--ease-pose);
+    transition-delay: calc(var(--rang, 0) * 80ms);
+  }
+  .monte.vu {
+    opacity: 1;
+    transform: none;
+  }
+  .repere .mot > span {
+    transform: translateY(125%);
+    transition: transform 0.55s var(--ease-pose);
+    transition-delay: calc(120ms + var(--i, 0) * 45ms);
+  }
+  .repere.vu .mot > span {
+    transform: none;
+  }
+  .repere .traits {
+    clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%);
+  }
+  .repere.vu .traits {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+    animation: file 0.5s var(--ease-coupe);
+  }
+  /* Photo révélée par la coupe. --dx = hauteur × 0,613, posé par le moteur. */
+  .decoupe > * {
+    clip-path: polygon(0 0, 0 0, calc(var(--dx, 20rem) * -1) 100%, 0 100%);
+    transition: clip-path 0.85s var(--ease-coupe);
+  }
+  .decoupe.vu > * {
+    clip-path: polygon(0 0, calc(100% + var(--dx, 20rem)) 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Parallaxe légère, calculée par le navigateur (aucun script au défilement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallaxe {
+      animation: glisse linear both;
+      animation-timeline: view();
+    }
+    .parallaxe-haut {
+      animation: descend linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60rem;
+    }
+  }
+}
+@keyframes glisse {
+  from {
+    transform: translateY(-5%) scale(1.12);
+  }
+  to {
+    transform: translateY(5%) scale(1.12);
+  }
+}
+@keyframes descend {
+  to {
+    transform: translateY(7rem);
+  }
+}
+
+/* --- Ouverture de l'accueil (une fois par visite, 1,4 s en tout) ---------- */
+.ouverture {
+  display: none;
+}
+html[data-ouverture] {
+  --t0: 690ms;
+}
+html[data-ouverture] .ouverture {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--color-noir);
+  animation: rideau 0.4s var(--ease-coupe) 0.66s both;
+}
+.ouverture-logo {
+  position: relative;
+  width: min(74vw, 30rem);
+}
+.ouverture-logo img {
+  width: 100%;
+  animation: logo-coupe 0.4s var(--ease-coupe) 0.16s both;
+}
+.ouverture-trait {
+  animation: trait-file 0.32s var(--ease-pose) both;
+}
+.ouverture-trait + .ouverture-trait {
+  animation-delay: 0.06s;
+}
+@keyframes trait-file {
+  from {
+    opacity: 0;
+    transform: translateX(-110px);
+  }
+}
+@keyframes logo-coupe {
+  from {
+    clip-path: polygon(0 0, 0 0, -27% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 127% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes rideau {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, -61.3vh 100%);
+  }
+  to {
+    clip-path: polygon(calc(100% + 61.3vh) 0, calc(100% + 61.3vh) 0, 100% 100%, 100% 100%);
+  }
+}
+
+/* --- Changement de page : volet rouge puis noir --------------------------- */
+.volet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+.volet > span {
+  --dv: calc(100dvh * var(--k));
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--dv) * -1);
+  width: calc(100vw + var(--dv) * 2);
+  clip-path: polygon(var(--dv) 0, 100% 0, calc(100% - var(--dv)) 100%, 0 100%);
+  transform: translateX(-100%);
+}
+.volet > span:first-child {
+  background: var(--color-rouge);
+}
+.volet > span:last-child {
+  background: var(--color-noir);
+}
+.volet[data-etat] {
+  visibility: visible;
+}
+.volet[data-etat="ferme"] > span {
+  transform: none;
+  transition: transform 0.24s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.volet[data-etat="ferme"] > span:last-child {
+  transition-delay: 0.05s;
+}
+.volet[data-etat="ouvre"] > span {
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.volet[data-etat="ouvre"] > span:first-child {
+  transition-delay: 0.05s;
+}
+
+/* --- Bande défilante ------------------------------------------------------ */
+.bande-piste {
+  animation: bande 46s linear infinite;
+}
+.bande:hover .bande-piste {
+  animation-play-state: paused;
+}
+@keyframes bande {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Menu mobile : <dialog> natif ----------------------------------------- */
+.menu-mobile {
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0 0 auto;
+}
+.menu-mobile[open] {
+  animation: menu 0.32s var(--ease-coupe);
+}
+.menu-mobile::backdrop {
+  background: rgb(2 3 7 / 0.72);
+}
+@keyframes menu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* --- Formulaire ----------------------------------------------------------- */
+.champ {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border: 1px solid #8b909a;
+  background: #fff;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  color: var(--color-texte);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.champ:hover {
+  border-color: var(--color-texte);
+}
+.champ:focus {
+  outline: none;
+  border-color: var(--color-texte);
+  box-shadow: inset 0 -3px 0 var(--color-rouge);
+}
+.champ[aria-invalid="true"] {
+  border-color: var(--color-rouge);
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.apparait {
+  animation: apparait 0.35s var(--ease-pose);
+}
+
+/* --- Mouvement réduit ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Phone } from "lucide-react";
+import { AppelFinal } from "@/components/marque/AppelFinal";
+import { EnTetePage } from "@/components/marque/EnTetePage";
+import { Bord } from "@/components/marque/Marque";
+import { Mascotte } from "@/components/marque/Mascotte";
+import { Titre } from "@/components/marque/Titre";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { StockVide } from "@/components/vehicles/StockVide";
+import { VehicleCard } from "@/components/vehicles/VehicleCard";
+import { telHref } from "@/lib/format";
+import { stock } from "@/lib/stock";
+
+export const metadata: Metadata = {
+  title: "Acheter un véhicule d’occasion",
+  description: "Véhicules d’occasion à vendre chez Formule Auto France, visibles sur place à Villefontaine.",
+};
+
+export default function AcheterPage() {
+  return (
+    <>
+      <EnTetePage
+        titre="Acheter"
+        intro="Nos véhicules d’occasion sont visibles sur place, à Villefontaine."
+        mascotte={<Mascotte pose="cles" className="entre absolute right-5 bottom-0 h-36 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
+      >
+        <ButtonLink href={telHref} icon={Phone}>
+          Appeler
+        </ButtonLink>
+      </EnTetePage>
+      <section aria-labelledby="stock" className="relative bg-fond">
+        <Bord className="bg-noir" ou="40%" />
+        <Container className="pt-20 pb-20 lg:pt-32 lg:pb-28">
+          <Titre id="stock">Nos véhicules</Titre>
+          {stock.some((v) => v.exemple) && (
+            <p className="mt-5 max-w-xl text-lg text-gris">Exemples pour la mise en page : ces véhicules ne sont pas en vente.</p>
+          )}
+          <div className="mt-10 lg:mt-14">
+            {stock.length > 0 ? (
+              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {stock.map((v) => (
+                  <li key={v.id} data-vu className="monte">
+                    <VehicleCard vehicle={v} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <StockVide />
+            )}
+          </div>
+        </Container>
+      </section>
+      <AppelFinal dessus="bg-fond" />
+    </>
+  );
+}
