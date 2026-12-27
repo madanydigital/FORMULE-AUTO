@@ -3,7 +3,7 @@ import { apercu, vehiculesExemple } from "@/data/apercu";
 import { vehicles } from "@/data/vehicles";
 import type { Vehicle } from "@/lib/types";
 
-/** Véhicules affichés sur le site. Les exemples ne servent qu'en aperçu local, tant que le stock est vide. */
+/** Véhicules affichés sur le site. Les exemples ne servent qu'en version de test, tant que le stock est vide. */
 export const stock: Vehicle[] = apercu && vehicles.length === 0 ? vehiculesExemple : vehicles;
 
 export const caracteristiques = (v: Vehicle): [string, string | null][] => [

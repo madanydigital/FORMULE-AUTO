@@ -10,6 +10,5 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Images d’exemple : jamais publiées
+# Originaux ; les copies utilisées sont dans public/demo
 /images/
-/public/demo/

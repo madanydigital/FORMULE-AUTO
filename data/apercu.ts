@@ -1,7 +1,8 @@
+import { isLive } from "@/lib/seo";
 import type { Vehicle } from "@/lib/types";
 
-/** Aperçu local (.env.local) : photos d'exemple, qui ne sont pas des véhicules en vente. Bloqué sur Vercel. */
-export const apercu = process.env.NEXT_PUBLIC_APERCU === "true" && !process.env.VERCEL;
+/** Version de test : photos d'exemple, qui ne sont pas des véhicules en vente. Retirées dès que NEXT_PUBLIC_SITE_LIVE vaut "true". */
+export const apercu = !isLive;
 
 const vide = { annee: null, kilometrage: null, boite: null, prix: null, exemple: true };
 export const vehiculesExemple: Vehicle[] = [

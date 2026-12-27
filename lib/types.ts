@@ -18,6 +18,6 @@ export type Vehicle = {
   boite: Boite | null;
   /** En euros */
   prix: number | null;
-  /** Aperçu local seulement */
+  /** Version de test seulement */
   exemple?: boolean;
 };
