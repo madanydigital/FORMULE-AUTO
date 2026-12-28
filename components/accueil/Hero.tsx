@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, HandCoins, KeyRound } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EtatOuverture } from "@/components/ui/EtatOuverture";
 import { Photo } from "@/components/marque/Photo";
@@ -15,14 +15,19 @@ function Ligne({ i, children }: { i: number; children: string }) {
   );
 }
 
+/** Mêmes icônes que dans la bande défilante. */
+const ICONES = { acheter: KeyRound, vendre: HandCoins };
+
 function Choix({ sens, titre, detail }: { sens: "acheter" | "vendre"; titre: string; detail: string }) {
+  const Icone = ICONES[sens];
   return (
     <Link href={`/${sens}`} className={`choix choix-${sens}`}>
-      <span>
-        <span className="block text-lg leading-tight font-bold whitespace-nowrap">{titre}</span>
-        <span className="mt-0.5 block text-[0.95rem] leading-tight lg:max-xl:hidden">{detail}</span>
+      <Icone aria-hidden className={`size-6.5 shrink-0 ${sens === "vendre" ? "text-rouge" : ""}`} />
+      <span className="mr-auto">
+        <span className="block text-lg leading-tight font-bold whitespace-nowrap lg:max-xl:text-base">{titre}</span>
+        <span className="mt-0.5 block text-[0.95rem] leading-tight whitespace-nowrap sm:text-sm lg:max-xl:hidden">{detail}</span>
       </span>
-      <ArrowRight aria-hidden className="size-6 shrink-0" />
+      <ArrowRight aria-hidden className="size-5 shrink-0 lg:max-xl:hidden" />
     </Link>
   );
 }
@@ -42,14 +47,13 @@ export function Hero() {
             <EtatOuverture className="text-[0.95rem] sm:text-base" />
           </div>
           <h1 id="titre" className="titre mt-2 text-[min(8.4vw,3.4rem)] uppercase md:mt-3 lg:whitespace-nowrap lg:text-[min(3.7vw,7svh,3.2rem)]">
-            <Ligne i={1}>Achat et vente</Ligne> <Ligne i={2}>de véhicules</Ligne> <Ligne i={3}>d’occasion</Ligne>{" "}
-            <Ligne i={4}>à Villefontaine</Ligne>
+            <Ligne i={1}>Achat et vente</Ligne> <Ligne i={2}>de véhicules</Ligne> <Ligne i={3}>d’occasion</Ligne>
           </h1>
-          <div className="entre mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-8 lg:gap-3" style={rang(5)}>
+          <div className="entre mt-5 grid gap-2.5 sm:grid-cols-2 lg:mt-8 lg:gap-3" style={rang(4)}>
             <Choix sens="acheter" titre="Je veux acheter" detail="Voir les véhicules" />
             <Choix sens="vendre" titre="Je veux vendre" detail="Présenter votre véhicule" />
           </div>
-          <p className="entre mt-5 max-w-xl text-white/80 lg:mt-6 xl:text-lg" style={rang(6)}>
+          <p className="entre mt-5 max-w-xl text-white/80 lg:mt-6 xl:text-lg" style={rang(5)}>
             Vous cherchez une voiture ou vous vendez la vôtre ? <span className="whitespace-nowrap">Appelez-nous</span> ou passez nous voir : les véhicules sont
             visibles sur place.
           </p>

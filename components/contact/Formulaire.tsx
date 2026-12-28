@@ -61,7 +61,7 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
-    if (!actif || !type || etat === "envoi") return;
+    if (!type || etat === "envoi") return;
     setEchec(null);
     const err = controler(type, valeurs);
     setErreurs(err);
@@ -208,16 +208,14 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
             </p>
           )}
 
-          <div className="mt-6">
-            {actif ? (
-              <button type="submit" disabled={etat === "envoi"} className={buttonClasses("rouge", "max-sm:w-full disabled:opacity-60")}>
-                {etat === "envoi" ? "Envoi en cours" : "Envoyer ma demande"}
-              </button>
-            ) : (
-              <ButtonLink href={telHref} icon={Phone} className="max-sm:w-full">
-                Appeler pour cette demande
-              </ButtonLink>
-            )}
+          {/* Tant que l'envoi n'est pas configuré, le serveur refuse et le message le dit. */}
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <button type="submit" disabled={etat === "envoi"} className={buttonClasses("rouge", "max-sm:w-full disabled:opacity-60")}>
+              {etat === "envoi" ? "Envoi en cours" : "Envoyer ma demande"}
+            </button>
+            <ButtonLink href={telHref} variant="noir" icon={Phone} className="max-sm:w-full">
+              Appeler
+            </ButtonLink>
           </div>
         </div>
       )}

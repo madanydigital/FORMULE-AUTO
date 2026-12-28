@@ -230,8 +230,8 @@
   min-height: 3.75rem;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 1.25rem;
+  gap: 0.625rem;
+  padding: 0.7rem 1rem;
   transition:
     background-color 0.25s,
     color 0.25s;
@@ -254,7 +254,7 @@
   .choix-vendre:hover {
     background: var(--color-ligne);
   }
-  .choix:hover svg {
+  .choix:hover svg:last-child {
     transform: translateX(5px);
   }
 }
@@ -506,7 +506,7 @@ html[data-ouverture] .ouverture {
 
 /* --- Bande défilante ------------------------------------------------------ */
 .bande-piste {
-  animation: bande 46s linear infinite;
+  animation: bande 52s linear infinite;
 }
 .bande:hover .bande-piste {
   animation-play-state: paused;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
 import { AppelFinal } from "@/components/marque/AppelFinal";
+import { BoutonLeboncoin } from "@/components/marque/BoutonLeboncoin";
 import { EnTetePage } from "@/components/marque/EnTetePage";
 import { Bord } from "@/components/marque/Marque";
 import { Mascotte } from "@/components/marque/Mascotte";
@@ -22,12 +23,15 @@ export default function AcheterPage() {
     <>
       <EnTetePage
         titre="Acheter"
-        intro="Nos véhicules d’occasion sont visibles sur place, à Villefontaine."
-        mascotte={<Mascotte pose="cles" className="entre absolute right-5 bottom-0 h-36 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
+        intro="Nos véhicules d’occasion sont visibles sur place."
+        mascotte={<Mascotte pose="cles" className="entre absolute right-5 bottom-0 h-28 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
       >
-        <ButtonLink href={telHref} icon={Phone}>
-          Appeler
-        </ButtonLink>
+        <div className="flex flex-col items-start gap-3 max-sm:flex-col-reverse sm:max-lg:max-w-[25rem] lg:flex-row">
+          <ButtonLink href={telHref} icon={Phone}>
+            Appeler
+          </ButtonLink>
+          <BoutonLeboncoin />
+        </div>
       </EnTetePage>
       <section aria-labelledby="stock" className="relative bg-fond">
         <Bord className="bg-noir" ou="40%" />

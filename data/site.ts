@@ -14,6 +14,9 @@ export const site = {
   /** Sert à l'état « Ouvert / Fermé » : jours 0 (dimanche) à 6 (samedi), heures en minutes. */
   opening: { days: [1, 2, 3, 4, 5, 6], from: 8 * 60 + 30, to: 17 * 60 + 30 },
 
+  /** À COMPLÉTER : adresse de la boutique Leboncoin (https://…). Vide : logo visible, sans lien. */
+  leboncoin: "",
+
   social: {
     instagram: "https://www.instagram.com/formuleauto38/",
     tiktok: "https://www.tiktok.com/@formuleauto38",

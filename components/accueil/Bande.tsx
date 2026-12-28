@@ -1,18 +1,26 @@
-import { Traits } from "@/components/marque/Marque";
+import { Car, HandCoins, KeyRound } from "lucide-react";
 
-const MOTS = ["Achat", "Vente", "Véhicules d’occasion", "Villefontaine"];
+/** Chaque mot a son icône : les clés qu'on reçoit, l'argent qu'on touche, la voiture. */
+const MOTS = [
+  { mot: "Achat", Icone: KeyRound },
+  { mot: "Vente", Icone: HandCoins },
+  { mot: "Véhicules d’occasion", Icone: Car },
+];
+
+/** Nombre pair : la piste avance de sa moitié, qui doit rester plus large que l'écran. */
+const COPIES = Array.from({ length: 10 }, (_, n) => n);
 
 /** Bande défilante discrète, décorative : ces mots figurent déjà dans le titre. */
 export function Bande() {
   return (
     <div aria-hidden className="bande overflow-hidden border-t border-white/12 bg-noir text-white/70">
       <div className="bande-piste flex h-14 w-max items-center">
-        {[0, 1, 2, 3, 4, 5].map((n) => (
+        {COPIES.map((n) => (
           <ul key={n} className="flex items-center">
-            {MOTS.map((m) => (
-              <li key={m} className="titre flex items-center text-base whitespace-nowrap uppercase">
-                <span className="px-7">{m}</span>
-                <Traits className="w-7 text-rouge" />
+            {MOTS.map(({ mot, Icone }) => (
+              <li key={mot} className="titre flex items-center gap-3 px-7 text-base whitespace-nowrap uppercase">
+                <Icone className="size-6 shrink-0 text-rouge" />
+                {mot}
               </li>
             ))}
           </ul>
