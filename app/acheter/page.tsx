@@ -24,7 +24,7 @@ export default function AcheterPage() {
       <EnTetePage
         titre="Acheter"
         intro="Nos véhicules d’occasion sont visibles sur place."
-        mascotte={<Mascotte pose="cles" className="entre absolute right-5 bottom-0 h-28 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
+        mascotte={<Mascotte enTete pose="cles" className="entre absolute right-5 bottom-0 h-28 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
       >
         <div className="flex flex-col items-start gap-3 max-sm:flex-col-reverse sm:max-lg:max-w-[25rem] lg:flex-row">
           <ButtonLink href={telHref} icon={Phone}>

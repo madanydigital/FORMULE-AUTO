@@ -564,6 +564,84 @@ html[data-ouverture] .ouverture {
 .champ[aria-invalid="true"] {
   border-color: var(--color-rouge);
 }
+/* Réponse courte (oui / non) : bouton rempli quand il est choisi */
+.reponse {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8b909a;
+  padding: 0.5rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+label:hover > .reponse {
+  border-color: var(--color-texte);
+}
+:checked + .reponse {
+  border-color: var(--color-noir);
+  background: var(--color-noir);
+  color: #fff;
+}
+:focus-visible + .reponse {
+  outline: 3px solid var(--color-rouge);
+  outline-offset: 3px;
+}
+/* Progression : la jauge rouge avance à l'angle du F */
+.jauge {
+  position: relative;
+  height: 0.6rem;
+  overflow: hidden;
+  background: var(--color-ligne);
+  transform: skewX(-31.5deg);
+}
+.jauge > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-rouge);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-coupe);
+}
+/* Case à cocher */
+.coche {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  border: 2px solid var(--color-texte);
+  background: #fff;
+  transition: background-color 0.2s;
+}
+.coche:checked {
+  border-color: var(--color-rouge);
+  background: var(--color-rouge);
+}
+/* Questions fréquentes */
+.question > summary {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.35rem;
+  list-style: none;
+}
+.question > summary::-webkit-details-marker {
+  display: none;
+}
+.question > summary svg {
+  transition: transform 0.3s var(--ease-pose);
+}
+.question[open] > summary svg {
+  transform: rotate(45deg);
+}
+.question[open] > div {
+  animation: apparait 0.3s var(--ease-pose);
+}
 @keyframes apparait {
   from {
     opacity: 0;
@@ -572,6 +650,64 @@ html[data-ouverture] .ouverture {
 }
 .apparait {
   animation: apparait 0.35s var(--ease-pose);
+}
+
+/* --- Envoi du formulaire --------------------------------------------------- */
+/* Pendant l'envoi : le fond foncé avance à l'angle du F */
+.btn-envoi {
+  cursor: progress;
+}
+.btn-envoi::after,
+.btn-envoi:hover::after {
+  animation: envoi 1.3s var(--ease-coupe) infinite;
+}
+@keyframes envoi {
+  from {
+    clip-path: polygon(0 0, 0 0, calc(var(--h) * var(--k) * -1) 100%, 0 100%);
+  }
+  85%,
+  to {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--h) * var(--k)) 100%, 0 100%);
+  }
+}
+/* Message parti : volet, traits, titre, mascotte (1,2 s en tout) */
+.parti {
+  animation: parti-volet 0.6s var(--ease-coupe) both;
+}
+.parti-traits path {
+  animation: parti-trait 0.4s var(--ease-pose) 0.35s both;
+}
+.parti-traits path + path {
+  animation-delay: 0.43s;
+}
+.parti-ligne > span {
+  animation: ligne 0.45s var(--ease-pose) calc(0.5s + var(--i, 0) * 80ms) both;
+}
+.parti-texte {
+  animation: monte 0.45s var(--ease-pose) 0.72s both;
+}
+.parti-mascotte {
+  animation: parti-mascotte 0.6s var(--ease-pose) 0.6s both;
+}
+/* 61,3rem pour 100rem de haut : l'angle du F, quelle que soit la taille */
+@keyframes parti-volet {
+  from {
+    clip-path: polygon(-61.3rem 0, 0 0, -61.3rem 100rem, -122.6rem 100rem);
+  }
+  to {
+    clip-path: polygon(-61.3rem 0, calc(100% + 61.3rem) 0, 100% 100rem, -122.6rem 100rem);
+  }
+}
+@keyframes parti-trait {
+  from {
+    opacity: 0;
+    transform: translateX(-90px);
+  }
+}
+@keyframes parti-mascotte {
+  from {
+    transform: translateY(105%);
+  }
 }
 
 /* --- Mouvement réduit ------------------------------------------------------ */

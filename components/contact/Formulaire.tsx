@@ -4,44 +4,26 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
+import { AvisFormulaire } from "@/components/contact/AvisFormulaire";
+import { ChampSaisie } from "@/components/contact/ChampSaisie";
+import { MessageParti } from "@/components/contact/MessageParti";
 import { buttonClasses, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/data/site";
+import { type Champ, champsPar, controler, type Erreurs, estType, types, type TypeDemande, type Valeurs } from "@/lib/demande";
 import { telHref } from "@/lib/format";
-import {
-  boites,
-  carburants,
-  type Champ,
-  champs,
-  champsPar,
-  controler,
-  type Erreurs,
-  estFacultatif,
-  estType,
-  types,
-  type TypeDemande,
-  type Valeurs,
-} from "@/lib/demande";
+import { poster } from "@/lib/poster";
 
-const attributs: Partial<Record<Champ, React.InputHTMLAttributes<HTMLInputElement>>> = {
-  recherche: { placeholder: "Marque, modèle…" },
-  budget: { inputMode: "numeric", placeholder: "En euros" },
-  annee: { inputMode: "numeric", maxLength: 4 },
-  kilometrage: { inputMode: "numeric" },
-  nom: { autoComplete: "name" },
-  telephone: { type: "tel", autoComplete: "tel" },
-  email: { type: "email", autoComplete: "email" },
-};
-const options: Partial<Record<Champ, string[]>> = { carburant: carburants, boite: boites };
-const longs: Champ[] = ["message", "etat"];
-const pleineLargeur: Champ[] = ["message", "etat"];
-
-/** /contact?type=acheter ou ?type=vendre présélectionne le choix. */
+/**
+ * /contact?type=acheter ou ?type=vendre présélectionne le choix.
+ * Avec &apercu=1, l'envoi est simulé pour montrer l'animation : rien ne part, et c'est écrit.
+ */
 export function FormulaireDepuisAdresse({ actif }: { actif: boolean }) {
-  const type = useSearchParams().get("type");
-  return <Formulaire key={type} actif={actif} initial={estType(type) ? type : null} />;
+  const adresse = useSearchParams();
+  const type = adresse.get("type");
+  return <Formulaire key={type} actif={actif} apercu={adresse.get("apercu") === "1"} initial={estType(type) ? type : null} />;
 }
 
-export function Formulaire({ actif, initial = null }: { actif: boolean; initial?: TypeDemande | null }) {
+export function Formulaire({ actif, apercu = false, initial = null }: { actif: boolean; apercu?: boolean; initial?: TypeDemande | null }) {
   const [type, setType] = useState<TypeDemande | null>(initial);
   const [valeurs, setValeurs] = useState<Valeurs>({});
   const [erreurs, setErreurs] = useState<Erreurs>({});
@@ -51,8 +33,8 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
   const message = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    if (etat === "parti" || echec) message.current?.focus();
-  }, [etat, echec]);
+    if (echec) message.current?.focus();
+  }, [echec]);
 
   function changer(c: Champ, valeur: string) {
     setValeurs((v) => ({ ...v, [c]: valeur }));
@@ -63,6 +45,12 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
     e.preventDefault();
     if (!type || etat === "envoi") return;
     setEchec(null);
+    if (apercu) {
+      setErreurs({});
+      setEtat("envoi");
+      await new Promise((r) => setTimeout(r, 1300));
+      return setEtat("parti");
+    }
     const err = controler(type, valeurs);
     setErreurs(err);
     const premier = champsPar[type].find((c) => err[c]);
@@ -71,48 +59,20 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
       return;
     }
     setEtat("envoi");
-    const secours = "Votre message n’est pas parti. Appelez-nous, ce sera plus rapide.";
-    try {
-      const r = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...valeurs, type, site: piege.current?.value }),
-      });
-      const j = (await r.json().catch(() => ({}))) as { ok?: boolean; message?: string; erreurs?: Erreurs };
-      if (r.ok && j.ok) return setEtat("parti");
-      setErreurs(j.erreurs ?? {});
-      setEchec(j.message ?? secours);
-    } catch {
-      setEchec(secours);
-    }
+    const refus = await poster(type, valeurs, { site: piege.current?.value });
+    if (!refus) return setEtat("parti");
+    setErreurs(refus.erreurs);
+    setEchec(refus.echec);
     setEtat("saisie");
   }
 
   if (etat === "parti") {
-    return (
-      <div className="apparait py-6">
-        <p ref={message} tabIndex={-1} className="titre text-2xl outline-none sm:text-3xl">
-          Votre message est parti
-        </p>
-        <p className="mt-3 text-lg text-gris">Nous vous recontacterons au numéro indiqué.</p>
-      </div>
-    );
+    return <MessageParti revoir={apercu ? () => setEtat("saisie") : undefined} />;
   }
 
   return (
     <form noValidate onSubmit={envoyer}>
-      {!actif && (
-        <div className="mb-8 border-l-4 border-rouge bg-fond p-5">
-          <p className="font-bold">Le formulaire n’est pas encore en service.</p>
-          <p className="mt-1">
-            Aucun message ne peut partir d’ici pour le moment. Appelez-nous au{" "}
-            <a href={telHref} className="font-bold whitespace-nowrap underline underline-offset-4">
-              {site.phone.display}
-            </a>
-            .
-          </p>
-        </div>
-      )}
+      <AvisFormulaire actif={actif} apercu={apercu} />
 
       <fieldset>
         <legend className="mb-3 font-bold">Vous souhaitez</legend>
@@ -144,48 +104,9 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
       {type && (
         <div key={type} className="apparait mt-8">
           <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
-            {champsPar[type].map((c) => {
-              const id = `champ-${c}`;
-              const commun = {
-                id,
-                name: c,
-                value: valeurs[c] ?? "",
-                className: "champ",
-                "aria-required": !estFacultatif(type, c),
-                "aria-invalid": Boolean(erreurs[c]),
-                "aria-describedby": erreurs[c] ? `${id}-erreur` : undefined,
-              };
-              return (
-                <div key={c} className={pleineLargeur.includes(c) ? "sm:col-span-2" : ""}>
-                  <label htmlFor={id} className="mb-1.5 block font-semibold">
-                    {champs[c]}
-                    {estFacultatif(type, c) && <span className="font-normal text-gris"> (facultatif)</span>}
-                  </label>
-                  {options[c] ? (
-                    <select {...commun} onChange={(e) => changer(c, e.target.value)}>
-                      <option value="">Choisir</option>
-                      {options[c].map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
-                  ) : longs.includes(c) ? (
-                    <textarea
-                      {...commun}
-                      rows={c === "etat" ? 3 : 4}
-                      placeholder={c === "etat" ? "Entretien, défauts éventuels, contrôle technique" : undefined}
-                      onChange={(e) => changer(c, e.target.value)}
-                    />
-                  ) : (
-                    <input {...commun} {...attributs[c]} onChange={(e) => changer(c, e.target.value)} />
-                  )}
-                  {erreurs[c] && (
-                    <p id={`${id}-erreur`} className="mt-1.5 text-[0.95rem] font-semibold text-rouge">
-                      {erreurs[c]}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            {champsPar[type].map((c) => (
+              <ChampSaisie key={c} formule={type} champ={c} valeur={valeurs[c]} erreur={erreurs[c]} changer={changer} />
+            ))}
           </div>
 
           <div aria-hidden className="absolute -left-[9999px]">
@@ -210,7 +131,7 @@ export function Formulaire({ actif, initial = null }: { actif: boolean; initial?
 
           {/* Tant que l'envoi n'est pas configuré, le serveur refuse et le message le dit. */}
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <button type="submit" disabled={etat === "envoi"} className={buttonClasses("rouge", "max-sm:w-full disabled:opacity-60")}>
+            <button type="submit" disabled={etat === "envoi"} className={buttonClasses("rouge", `max-sm:w-full ${etat === "envoi" ? "btn-envoi" : ""}`)}>
               {etat === "envoi" ? "Envoi en cours" : "Envoyer ma demande"}
             </button>
             <ButtonLink href={telHref} variant="noir" icon={Phone} className="max-sm:w-full">
