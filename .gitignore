@@ -12,3 +12,6 @@ next-env.d.ts
 
 # Originaux ; les copies utilisées sont dans public/demo
 /images/
+
+# Annonces d’origine et notes internes ; le site utilise data/vehicles.ts et public/photos
+/annonces/

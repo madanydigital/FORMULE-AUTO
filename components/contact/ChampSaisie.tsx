@@ -5,6 +5,7 @@ const attributs: Partial<Record<Champ, React.InputHTMLAttributes<HTMLInputElemen
   budget: { inputMode: "numeric", placeholder: "En euros" },
   annee: { inputMode: "numeric", maxLength: 4 },
   kilometrage: { inputMode: "numeric" },
+  cylindree: { placeholder: "Ex. 125 cm³" },
   nom: { autoComplete: "name" },
   telephone: { type: "tel", autoComplete: "tel" },
   email: { type: "email", autoComplete: "email" },
@@ -14,7 +15,7 @@ const exemples: Partial<Record<Champ, string>> = {
   defauts: "Rayures, voyant allumé, panne…",
 };
 /** Réponses courtes : des boutons plutôt qu'une liste. */
-const enBoutons: Champ[] = ["roulant", "credit"];
+const enBoutons: Champ[] = ["genre", "roulant", "credit"];
 
 /** Un champ du formulaire, avec son nom et son erreur. */
 export function ChampSaisie({
@@ -47,7 +48,7 @@ export function ChampSaisie({
 
   if (enBoutons.includes(c)) {
     return (
-      <fieldset aria-describedby={description}>
+      <fieldset aria-describedby={description} className={c === "genre" ? "sm:col-span-2" : ""}>
         <legend className="mb-1.5 font-semibold">{nom}</legend>
         <div className="flex gap-2">
           {options[c]!.map((o, i) => (

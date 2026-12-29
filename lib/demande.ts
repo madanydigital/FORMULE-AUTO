@@ -14,12 +14,14 @@ export const estType = (v: unknown): v is TypeDemande => types.some((t) => t.val
 export const champs = {
   recherche: "Véhicule recherché",
   budget: "Budget maximum",
+  genre: "Type de véhicule",
   marque: "Marque",
   modele: "Modèle",
   annee: "Année",
   kilometrage: "Kilométrage",
   carburant: "Carburant",
   boite: "Boîte",
+  cylindree: "Cylindrée",
   etat: "État du véhicule",
   roulant: "Le véhicule roule-t-il ?",
   defauts: "Défauts connus",
@@ -34,6 +36,7 @@ export const champs = {
 export type Champ = keyof typeof champs;
 /** Champs à choix : seules ces réponses sont acceptées, aussi par le serveur. */
 export const options: Partial<Record<Champ, string[]>> = {
+  genre: ["Voiture", "Moto", "Scooter"],
   carburant: ["Essence", "Diesel", "Hybride", "Hybride rechargeable", "Électrique", "GPL"],
   boite: ["Manuelle", "Automatique"],
   roulant: ["Oui", "Non"],
@@ -50,16 +53,21 @@ export const longs: Champ[] = ["message", "etat", "defauts"];
 const contact: Champ[] = ["nom", "telephone", "email"];
 /** Les trois étapes de la page Vendre. */
 export const etapesDossier: { titre: string; champs: Champ[] }[] = [
-  { titre: "Le véhicule", champs: ["marque", "modele", "annee", "kilometrage", "carburant", "boite"] },
+  { titre: "Le véhicule", champs: ["genre", "marque", "modele", "annee", "kilometrage", "carburant", "boite", "cylindree"] },
   { titre: "Son état", champs: ["roulant", "credit", "entretien", "controle", "defauts"] },
   { titre: "Vos coordonnées", champs: contact },
 ];
-/** Champs affichés pour chaque choix, dans l'ordre. */
+/** Champs possibles pour chaque choix, dans l'ordre. */
 export const champsPar: Record<Formule, Champ[]> = {
   dossier: etapesDossier.flatMap((e) => e.champs),
   acheter: ["recherche", "budget", "message", ...contact],
-  vendre: ["marque", "modele", "annee", "kilometrage", "carburant", "boite", "etat", ...contact],
+  vendre: ["genre", "marque", "modele", "annee", "kilometrage", "carburant", "boite", "cylindree", "etat", ...contact],
   autre: ["message", ...contact],
+};
+/** Moto ou scooter : la cylindrée remplace la boîte de vitesses. */
+export const estAffiche = (champ: Champ, { genre }: Valeurs) => {
+  const deuxRoues = genre === "Moto" || genre === "Scooter";
+  return champ === "boite" ? !deuxRoues : champ === "cylindree" ? deuxRoues : true;
 };
 const facultatifs: Record<Formule, Champ[]> = {
   dossier: ["entretien", "controle", "defauts", "email"],
@@ -72,12 +80,14 @@ export const estFacultatif = (type: Formule, champ: Champ) => facultatifs[type].
 const manque: Record<Champ, string> = {
   recherche: "Indiquez le véhicule que vous cherchez.",
   budget: "",
+  genre: "Choisissez voiture, moto ou scooter.",
   marque: "Indiquez la marque.",
   modele: "Indiquez le modèle.",
   annee: "Indiquez l’année.",
   kilometrage: "Indiquez le kilométrage.",
   carburant: "Choisissez le carburant.",
   boite: "Choisissez la boîte de vitesses.",
+  cylindree: "Indiquez la cylindrée.",
   etat: "Décrivez l’état du véhicule en quelques mots.",
   roulant: "Dites-nous si le véhicule roule.",
   credit: "Dites-nous s’il reste un crédit ou un leasing.",
@@ -97,13 +107,14 @@ export function nettoyer(type: Formule, brut: unknown): Valeurs {
     const x = r[c];
     if (typeof x === "string" && x.trim()) v[c] = x.trim().slice(0, longs.includes(c) ? 3000 : 150);
   }
+  for (const c of champsPar[type]) if (!estAffiche(c, v)) delete v[c];
   return v;
 }
 
 export function controler(type: Formule, brut: Valeurs): Erreurs {
   const v = nettoyer(type, brut);
   const e: Erreurs = {};
-  for (const c of champsPar[type]) if (!v[c] && !estFacultatif(type, c)) e[c] = manque[c];
+  for (const c of champsPar[type]) if (!v[c] && !estFacultatif(type, c) && estAffiche(c, v)) e[c] = manque[c];
 
   if (v.telephone) {
     const n = v.telephone.replace(/\D/g, "").length;

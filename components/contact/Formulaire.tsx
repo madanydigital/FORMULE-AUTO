@@ -9,7 +9,7 @@ import { ChampSaisie } from "@/components/contact/ChampSaisie";
 import { MessageParti } from "@/components/contact/MessageParti";
 import { buttonClasses, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/data/site";
-import { type Champ, champsPar, controler, type Erreurs, estType, types, type TypeDemande, type Valeurs } from "@/lib/demande";
+import { type Champ, champsPar, controler, type Erreurs, estAffiche, estType, types, type TypeDemande, type Valeurs } from "@/lib/demande";
 import { telHref } from "@/lib/format";
 import { poster } from "@/lib/poster";
 
@@ -104,7 +104,7 @@ export function Formulaire({ actif, apercu = false, initial = null }: { actif: b
       {type && (
         <div key={type} className="apparait mt-8">
           <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
-            {champsPar[type].map((c) => (
+            {champsPar[type].filter((c) => estAffiche(c, valeurs)).map((c) => (
               <ChampSaisie key={c} formule={type} champ={c} valeur={valeurs[c]} erreur={erreurs[c]} changer={changer} />
             ))}
           </div>

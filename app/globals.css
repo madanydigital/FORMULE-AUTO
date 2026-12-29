@@ -539,6 +539,11 @@ html[data-ouverture] .ouverture {
   }
 }
 
+/* Photos en plein écran : la page derrière ne défile plus */
+html:has(.plein-ecran[open]) {
+  overflow: hidden;
+}
+
 /* --- Formulaire ----------------------------------------------------------- */
 .champ {
   display: block;

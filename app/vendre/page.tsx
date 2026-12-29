@@ -8,6 +8,7 @@ import { EnTetePage } from "@/components/marque/EnTetePage";
 import { LienOfficiel } from "@/components/marque/LienOfficiel";
 import { Bord } from "@/components/marque/Marque";
 import { Mascotte } from "@/components/marque/Mascotte";
+import { Rachat } from "@/components/marque/Rachat";
 import { Titre } from "@/components/marque/Titre";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -19,12 +20,12 @@ import { formulaireActif } from "@/lib/envoi";
 import { telHref } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Vendre votre voiture",
-  description: "Vendez votre voiture à Formule Auto France, à Villefontaine. Présentez-la en ligne ou par téléphone, puis nous la voyons ensemble.",
+  title: "Vendre votre voiture, moto ou scooter",
+  description: "Rachat de voitures, motos et scooters d’occasion par Formule Auto France, à Villefontaine. Présentez votre véhicule en ligne ou par téléphone.",
 };
 
 const raisons = [
-  { Icone: CarFront, titre: "Pas d’achat obligatoire", texte: "Vous pouvez nous vendre votre voiture sans en acheter une chez nous." },
+  { Icone: CarFront, titre: "Pas d’achat obligatoire", texte: "Vous pouvez nous vendre votre véhicule sans en acheter un chez nous." },
   { Icone: ClipboardCheck, titre: "Contrôle technique non exigé", texte: "La règle ne l’impose pas quand vous vendez à un professionnel de l’automobile." },
   { Icone: UserRound, titre: "Un seul interlocuteur", texte: "Vous avez affaire à une seule personne, sur place à Villefontaine." },
 ];
@@ -52,7 +53,8 @@ const papiers: { nom: string; detail: React.ReactNode }[] = [
 ];
 
 const questions: { q: string; r: React.ReactNode }[] = [
-  { q: "Faut-il acheter une voiture chez vous ?", r: <p>Non. Vous pouvez nous vendre la vôtre sans en acheter une autre.</p> },
+  { q: "Faut-il acheter un véhicule chez vous ?", r: <p>Non. Vous pouvez nous vendre le vôtre sans en acheter un autre.</p> },
+  { q: "Rachetez-vous les motos et les scooters ?", r: <p>Oui. Choisissez « Moto » ou « Scooter » au début du formulaire, ou appelez-nous.</p> },
   {
     q: "Faut-il un contrôle technique ?",
     r: (
@@ -115,8 +117,8 @@ export default function VendrePage() {
   return (
     <>
       <EnTetePage
-        titre={["Vendez-nous", "votre voiture"]}
-        intro="Présentez-la en quelques minutes, puis venez nous la montrer."
+        titre={["Vendez-nous", "votre véhicule"]}
+        intro="Voiture, moto ou scooter : présentez-le en quelques minutes, puis venez nous le montrer."
         mascotte={<Mascotte enTete pose="pouce" className="entre absolute right-5 bottom-0 h-28 sm:right-8 sm:h-56 lg:right-16 lg:h-[88%]" />}
       >
         <div className="flex flex-col items-start gap-3 lg:flex-row">
@@ -125,6 +127,7 @@ export default function VendrePage() {
             Appeler
           </ButtonLink>
         </div>
+        <Rachat className="mt-7 sm:max-lg:max-w-[25rem]" />
       </EnTetePage>
 
       {/* Formulaire */}

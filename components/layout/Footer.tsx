@@ -17,7 +17,7 @@ export function Footer() {
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:py-20">
         <div>
           <Logo className="w-48" sizes="192px" />
-          <p className="mt-5 max-w-60">Achat et vente de véhicules d’occasion à {site.address.city}.</p>
+          <p className="mt-5 max-w-60">Achat et vente de voitures, motos et scooters d’occasion à {site.address.city}.</p>
         </div>
 
         <nav aria-label="Pages du site">
@@ -62,6 +62,7 @@ export function Footer() {
             {[
               ["Instagram", site.social.instagram],
               ["TikTok", site.social.tiktok],
+              ["Leboncoin", site.leboncoin],
             ].map(([label, href]) => (
               <li key={label}>
                 <a href={href} target="_blank" rel="noopener noreferrer" className={link}>

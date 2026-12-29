@@ -9,7 +9,7 @@ import { MessageParti } from "@/components/contact/MessageParti";
 import { buttonClasses, ButtonLink } from "@/components/ui/Button";
 import { Photos } from "@/components/vendre/Photos";
 import { site } from "@/data/site";
-import { type Champ, controler, type Erreurs, etapesDossier as etapes, type Valeurs } from "@/lib/demande";
+import { type Champ, controler, type Erreurs, estAffiche, etapesDossier as etapes, type Valeurs } from "@/lib/demande";
 import { telHref } from "@/lib/format";
 import { poster } from "@/lib/poster";
 
@@ -107,7 +107,7 @@ export function FormulaireVendre({ actif, apercu = false }: { actif: boolean; ap
           Étape {etape + 1} sur {etapes.length} : {etapes[etape].titre.toLowerCase()}
         </h3>
         <div className="grid gap-5 sm:grid-cols-2">
-          {etapes[etape].champs.map((c) => (
+          {etapes[etape].champs.filter((c) => estAffiche(c, valeurs)).map((c) => (
             <ChampSaisie key={c} formule="dossier" champ={c} valeur={valeurs[c]} erreur={erreurs[c]} changer={changer} />
           ))}
           {etape === 1 && <Photos photos={photos} changer={setPhotos} />}

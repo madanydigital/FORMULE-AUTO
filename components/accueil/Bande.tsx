@@ -1,16 +1,17 @@
-import { Car, HandCoins, KeyRound } from "lucide-react";
+import { Car, HandCoins, KeyRound, Motorbike } from "lucide-react";
 
-/** Chaque mot a son icône : les clés qu'on reçoit, l'argent qu'on touche, la voiture. */
+/** Chaque mot a son icône : les clés qu'on reçoit, l'argent qu'on touche, la voiture, le deux-roues. */
 const MOTS = [
   { mot: "Achat", Icone: KeyRound },
   { mot: "Vente", Icone: HandCoins },
-  { mot: "Véhicules d’occasion", Icone: Car },
+  { mot: "Voitures", Icone: Car },
+  { mot: "Motos et scooters", Icone: Motorbike },
 ];
 
 /** Nombre pair : la piste avance de sa moitié, qui doit rester plus large que l'écran. */
 const COPIES = Array.from({ length: 10 }, (_, n) => n);
 
-/** Bande défilante discrète, décorative : ces mots figurent déjà dans le titre. */
+/** Bande défilante discrète, décorative : ces mots figurent déjà dans la page. */
 export function Bande() {
   return (
     <div aria-hidden className="bande overflow-hidden border-t border-white/12 bg-noir text-white/70">

@@ -18,6 +18,19 @@ export type Vehicle = {
   boite: Boite | null;
   /** En euros */
   prix: number | null;
+  aDebattre?: boolean;
+  /** Deux-roues seulement : remplace la boîte dans le résumé et classe le véhicule en « Moto ou scooter » */
+  cylindree?: string;
+  /** Cadrage de la photo 1 (classe Tailwind), pour garder le véhicule entier */
+  cadrage?: string;
+  /** Adresse de l'annonce Leboncoin */
+  annonce?: string;
+  surRendezVous?: boolean;
+  /** Lignes ajoutées au tableau de la fiche */
+  details?: [string, string][];
+  description?: string;
+  equipements?: string[];
+  historique?: { source?: string; lignes: [string, string][] };
   /** Version de test seulement */
   exemple?: boolean;
 };

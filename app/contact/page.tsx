@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { MapPin, Phone } from "lucide-react";
 import { Formulaire, FormulaireDepuisAdresse } from "@/components/contact/Formulaire";
@@ -183,6 +184,18 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
+            <li data-vu className="monte sm:col-span-2">
+              <a
+                href={site.leboncoin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-white p-6 text-texte transition-colors duration-300 hover:bg-fond"
+              >
+                <span className="titre text-xl">Notre boutique</span>
+                <Image src="/logo/leboncoin.webp" alt="Leboncoin" width={640} height={118} className="h-7 w-auto" />
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            </li>
           </ul>
         </Container>
       </section>

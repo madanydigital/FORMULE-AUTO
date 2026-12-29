@@ -10,5 +10,5 @@ export const caracteristiques = (v: Vehicle): [string, string | null][] => [
   ["Année", v.annee === null ? null : String(v.annee)],
   ["Kilométrage", v.kilometrage === null ? null : formatKm(v.kilometrage)],
   ["Carburant", v.carburant],
-  ["Boîte", v.boite],
+  v.cylindree ? ["Cylindrée", v.cylindree] : ["Boîte", v.boite],
 ];

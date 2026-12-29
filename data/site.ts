@@ -2,7 +2,7 @@
 export const site = {
   name: "Formule Auto France",
   phone: { display: "06 43 82 75 97", e164: "+33643827597" },
-  email: "formuleauto38@gmail.com",
+  email: "formuleautofrance@gmail.com",
   address: { street: "23 rue du Vellein", postalCode: "38090", city: "Villefontaine" },
 
   /** Passer à false quand les horaires sont confirmés : la mention « provisoires » disparaît. */
@@ -14,8 +14,8 @@ export const site = {
   /** Sert à l'état « Ouvert / Fermé » : jours 0 (dimanche) à 6 (samedi), heures en minutes. */
   opening: { days: [1, 2, 3, 4, 5, 6], from: 8 * 60 + 30, to: 17 * 60 + 30 },
 
-  /** À COMPLÉTER : adresse de la boutique Leboncoin (https://…). Vide : logo visible, sans lien. */
-  leboncoin: "",
+  /** Adresse de la boutique Leboncoin. */
+  leboncoin: "https://www.leboncoin.fr/profile/c4906d28-d383-4f4e-b0e7-df6ec5336fb1/offers",
 
   social: {
     instagram: "https://www.instagram.com/formuleauto38/",

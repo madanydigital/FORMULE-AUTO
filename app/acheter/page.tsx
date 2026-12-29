@@ -8,6 +8,7 @@ import { Mascotte } from "@/components/marque/Mascotte";
 import { Titre } from "@/components/marque/Titre";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { StockFiltre } from "@/components/vehicles/StockFiltre";
 import { StockVide } from "@/components/vehicles/StockVide";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { telHref } from "@/lib/format";
@@ -42,13 +43,12 @@ export default function AcheterPage() {
           )}
           <div className="mt-10 lg:mt-14">
             {stock.length > 0 ? (
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {stock.map((v) => (
-                  <li key={v.id} data-vu className="monte">
-                    <VehicleCard vehicle={v} />
-                  </li>
-                ))}
-              </ul>
+              <StockFiltre
+                vehicules={stock.map((v) => ({
+                  donnees: { id: v.id, annee: v.annee, kilometrage: v.kilometrage, carburant: v.carburant, boite: v.boite, prix: v.prix, cylindree: v.cylindree },
+                  carte: <VehicleCard vehicle={v} />,
+                }))}
+              />
             ) : (
               <StockVide />
             )}

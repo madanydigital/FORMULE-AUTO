@@ -15,7 +15,7 @@ const saira = Saira({ subsets: ["latin"], style: "italic", axes: ["wdth"], varia
 
 const title = "Formule Auto France | Achat et vente de véhicules d’occasion à Villefontaine";
 const description =
-  "Achat et vente de véhicules d’occasion à Villefontaine (38). Véhicules visibles sur place, 23 rue du Vellein. Téléphone : 06 43 82 75 97.";
+  "Achat et vente de voitures, motos et scooters d’occasion à Villefontaine (38). Véhicules visibles sur place, 23 rue du Vellein. Téléphone : 06 43 82 75 97.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

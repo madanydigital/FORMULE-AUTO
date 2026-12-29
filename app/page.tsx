@@ -6,6 +6,7 @@ import { AppelFinal } from "@/components/marque/AppelFinal";
 import { Mascotte } from "@/components/marque/Mascotte";
 import { Bord, Monogramme } from "@/components/marque/Marque";
 import { Photo } from "@/components/marque/Photo";
+import { Rachat } from "@/components/marque/Rachat";
 import { Titre } from "@/components/marque/Titre";
 import { ButtonLink } from "@/components/ui/Button";
 import { Carte } from "@/components/ui/Carte";
@@ -13,6 +14,7 @@ import { Container } from "@/components/ui/Container";
 import { EtatOuverture } from "@/components/ui/EtatOuverture";
 import { Horaires } from "@/components/ui/Horaires";
 import { StockVide } from "@/components/vehicles/StockVide";
+import { ALaUne } from "@/components/vehicles/ALaUne";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { site } from "@/data/site";
 import { directionsUrl, telHref } from "@/lib/format";
@@ -23,13 +25,13 @@ const etapes = [
   { titre: "Nous contacter", texte: "Par téléphone ou avec le formulaire, nous vous recontacterons." },
   {
     titre: "Présenter le véhicule",
-    texte: "Marque, modèle et version, année et kilométrage, carburant et boîte de vitesses, état.",
+    texte: "Marque, modèle et version, année et kilométrage, carburant et boîte de vitesses ou cylindrée, état.",
   },
   { titre: "Convenir de la suite", texte: "Nous voyons ensemble comment continuer." },
 ];
 
 export default function HomePage() {
-  const apercu = stock.slice(0, 3);
+  const [une, ...suite] = stock.slice(0, 4);
   return (
     <>
       <Ouverture />
@@ -42,21 +44,24 @@ export default function HomePage() {
         <Container className="pt-20 pb-20 lg:pt-36 lg:pb-32">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Titre id="stock">Nos véhicules</Titre>
-            {apercu.length > 0 && (
+            {une && (
               <ButtonLink href="/acheter" variant="noir" className="self-start">
-                Voir tous les véhicules
+                Voir les {stock.length} véhicules
               </ButtonLink>
             )}
           </div>
           <div className="mt-10 lg:mt-14">
-            {apercu.length > 0 ? (
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {apercu.map((v) => (
-                  <li key={v.id} data-vu className="monte">
-                    <VehicleCard vehicle={v} />
-                  </li>
-                ))}
-              </ul>
+            {une ? (
+              <>
+                <ALaUne vehicle={une} />
+                <ul className="mt-6 grid gap-6 md:grid-cols-3 lg:mt-8 lg:gap-8">
+                  {suite.map((v) => (
+                    <li key={v.id} data-vu className="monte">
+                      <VehicleCard vehicle={v} />
+                    </li>
+                  ))}
+                </ul>
+              </>
             ) : (
               <StockVide />
             )}
@@ -84,8 +89,9 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <Titre id="vendre">Vendre votre véhicule</Titre>
             <p data-vu className="monte mt-5 max-w-xl text-lg text-white/80">
-              Nous achetons des véhicules d’occasion. Parlez-nous du vôtre.
+              Nous rachetons les voitures, les motos et les scooters d’occasion. Parlez-nous du vôtre.
             </p>
+            <Rachat className="mt-6" />
             <ol className="mt-9">
               {etapes.map((e, i) => (
                 <li key={e.titre} data-vu className="monte grid grid-cols-[3.5rem_1fr] items-baseline border-t border-white/18 py-6 sm:grid-cols-[5.5rem_1fr]">

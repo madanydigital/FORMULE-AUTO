@@ -54,7 +54,7 @@ export function Hero() {
             <Choix sens="vendre" titre="Je veux vendre" detail="Présenter votre véhicule" />
           </div>
           <p className="entre mt-5 max-w-xl text-white/80 lg:mt-6 xl:text-lg" style={rang(5)}>
-            Vous cherchez une voiture ou vous vendez la vôtre ? <span className="whitespace-nowrap">Appelez-nous</span> ou passez nous voir : les véhicules sont
+            Voiture, moto ou scooter : vous cherchez ou vous vendez ? <span className="whitespace-nowrap">Appelez-nous</span> ou passez nous voir : les véhicules sont
             visibles sur place.
           </p>
         </div>
