@@ -1,12 +1,14 @@
-export type Carburant = "Essence" | "Diesel" | "Hybride" | "Hybride rechargeable" | "Électrique" | "GPL";
-export type Boite = "Manuelle" | "Automatique";
+export const genres = ["Voiture", "Moto", "Scooter"] as const;
+export const carburants = ["Essence", "Diesel", "Hybride", "Hybride rechargeable", "Électrique", "GPL"] as const;
+export const boites = ["Manuelle", "Automatique"] as const;
+export type Genre = (typeof genres)[number];
+export type Carburant = (typeof carburants)[number];
+export type Boite = (typeof boites)[number];
 
 export type Vehicle = {
-  /**
-   * Adresse de la fiche (/acheter/[id]) et nom des photos (public/photos/[id]-1.jpg).
-   * Minuscules, chiffres et tirets.
-   */
+  /** Adresse de la fiche (/acheter/[id]) : minuscules, chiffres et tirets. */
   id: string;
+  genre: Genre;
   marque: string;
   modele: string;
   version?: string;
@@ -19,10 +21,14 @@ export type Vehicle = {
   /** En euros */
   prix: number | null;
   aDebattre?: boolean;
-  /** Deux-roues seulement : remplace la boîte dans le résumé et classe le véhicule en « Moto ou scooter » */
+  /** Moto et scooter : remplace la boîte dans le résumé */
   cylindree?: string;
-  /** Cadrage de la photo 1 (classe Tailwind), pour garder le véhicule entier */
-  cadrage?: string;
+  /** Adresses des photos, la principale en premier */
+  photos: string[];
+  /** Partie visible de la photo principale quand elle est recadrée : 0 = haut ou gauche, 100 = bas ou droite */
+  cadrage?: number;
+  /** Photo principale montrée en entier, sans recadrage */
+  photoEntiere?: boolean;
   /** Adresse de l'annonce Leboncoin */
   annonce?: string;
   surRendezVous?: boolean;
@@ -31,6 +37,4 @@ export type Vehicle = {
   description?: string;
   equipements?: string[];
   historique?: { source?: string; lignes: [string, string][] };
-  /** Version de test seulement */
-  exemple?: boolean;
 };

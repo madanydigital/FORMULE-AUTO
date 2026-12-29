@@ -625,6 +625,30 @@ label:hover > .reponse {
   border-color: var(--color-rouge);
   background: var(--color-rouge);
 }
+/* Curseur : la poignée reprend l'angle du F */
+.glissiere {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  cursor: grab;
+  appearance: none;
+  background: linear-gradient(var(--color-texte), var(--color-texte)) center / 100% 3px no-repeat;
+}
+.glissiere::-webkit-slider-thumb {
+  width: 2.75rem;
+  height: 2.25rem;
+  appearance: none;
+  background: var(--color-rouge);
+  clip-path: polygon(50% 0, 100% 0, 50% 100%, 0 100%);
+}
+.glissiere::-moz-range-thumb {
+  width: 2.75rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-rouge);
+  clip-path: polygon(50% 0, 100% 0, 50% 100%, 0 100%);
+}
 /* Questions fréquentes */
 .question > summary {
   display: flex;

@@ -19,7 +19,7 @@ import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { site } from "@/data/site";
 import { directionsUrl, telHref } from "@/lib/format";
 import { photo } from "@/lib/photos";
-import { stock } from "@/lib/stock";
+import { lireStock } from "@/lib/stock";
 
 const etapes = [
   { titre: "Nous contacter", texte: "Par téléphone ou avec le formulaire, nous vous recontacterons." },
@@ -30,7 +30,8 @@ const etapes = [
   { titre: "Convenir de la suite", texte: "Nous voyons ensemble comment continuer." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const stock = await lireStock();
   const [une, ...suite] = stock.slice(0, 4);
   return (
     <>
@@ -46,7 +47,7 @@ export default function HomePage() {
             <Titre id="stock">Nos véhicules</Titre>
             {une && (
               <ButtonLink href="/acheter" variant="noir" className="self-start">
-                Voir les {stock.length} véhicules
+                {stock.length > 1 ? `Voir les ${stock.length} véhicules` : "Voir le véhicule"}
               </ButtonLink>
             )}
           </div>

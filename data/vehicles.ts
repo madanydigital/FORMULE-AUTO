@@ -8,14 +8,14 @@ const AVEC_USAGE_PRO: [string, string] = ["Usage professionnel", "Un usage profe
 const SANS_IMPORT: [string, string] = ["Origine", "Aucune importation détectée"];
 
 /**
- * Véhicules en stock, dans l'ordre d'affichage : le premier est à la une de
- * l'accueil, les trois suivants juste en dessous. Pour changer la mise en avant,
- * déplacer un bloc ; pour retirer un véhicule vendu, supprimer son bloc.
- * Tableau vide = message « Aucun véhicule en ligne ».
+ * Véhicules de départ, importés dans la base par supabase/installation.sql.
+ * Ils ne servent plus qu'à remplir le site tant que ce fichier n'a pas été lancé :
+ * ensuite, tout se gère dans /admin et ce fichier peut être supprimé.
  */
-export const vehicles: Vehicle[] = [
+export const vehicles: Omit<Vehicle, "photos">[] = [
   {
     id: "peugeot-208-gti-2015",
+    genre: "Voiture",
     marque: "Peugeot",
     modele: "208 GTI",
     version: "1.6 THP 200 ch",
@@ -24,7 +24,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Essence",
     boite: "Manuelle",
     prix: 6490,
-    cadrage: "object-[50%_65%]",
+    cadrage: 65,
     annonce: "https://www.leboncoin.fr/ad/voitures/3326999215",
     surRendezVous: true,
     details: [
@@ -57,6 +57,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "mercedes-cla-200-2013",
+    genre: "Voiture",
     marque: "Mercedes-Benz",
     modele: "CLA 200",
     version: "Diesel 136 ch, boîte manuelle",
@@ -65,7 +66,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Diesel",
     boite: "Manuelle",
     prix: 5990,
-    cadrage: "object-[50%_61%]",
+    cadrage: 61,
     annonce: "https://www.leboncoin.fr/ad/voitures/3335106239",
     details: [
       ["Mise en circulation", "09/2013"],
@@ -78,6 +79,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "bmw-serie-1-116d-2011",
+    genre: "Voiture",
     marque: "BMW",
     modele: "Série 1",
     version: "116d 116 ch, Pack M",
@@ -86,7 +88,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Diesel",
     boite: "Manuelle",
     prix: 3890,
-    cadrage: "object-[50%_61%]",
+    cadrage: 61,
     annonce: "https://www.leboncoin.fr/ad/voitures/3335117095",
     details: [
       ["Moteur installé", "Environ 190 000 km (moteur remplacé)"],
@@ -102,6 +104,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "citroen-c5-2008",
+    genre: "Voiture",
     marque: "Citroën",
     modele: "C5",
     version: "Diesel 138 ch, boîte automatique",
@@ -110,7 +113,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Diesel",
     boite: "Automatique",
     prix: 4390,
-    cadrage: "object-[50%_67%]",
+    cadrage: 67,
     annonce: "https://www.leboncoin.fr/ad/voitures/3325671442",
     details: [
       ["Mise en circulation", "06/2008"],
@@ -138,6 +141,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "renault-megane-estate-2011",
+    genre: "Voiture",
     marque: "Renault",
     modele: "Mégane Estate",
     version: "Diesel 110 ch, boîte manuelle",
@@ -146,7 +150,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Diesel",
     boite: "Manuelle",
     prix: 3490,
-    cadrage: "object-[50%_54%]",
+    cadrage: 54,
     annonce: "https://www.leboncoin.fr/ad/voitures/3323320882",
     surRendezVous: true,
     details: [
@@ -164,6 +168,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "peugeot-206-plus-2012",
+    genre: "Voiture",
     marque: "Peugeot",
     modele: "206+",
     version: "Diesel 70 ch, boîte manuelle",
@@ -186,6 +191,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "peugeot-308-sw-2009",
+    genre: "Voiture",
     marque: "Peugeot",
     modele: "308 SW",
     version: "Diesel 110 ch, boîte manuelle",
@@ -194,7 +200,7 @@ export const vehicles: Vehicle[] = [
     carburant: "Diesel",
     boite: "Manuelle",
     prix: 2990,
-    cadrage: "object-[50%_63%]",
+    cadrage: 63,
     annonce: "https://www.leboncoin.fr/ad/voitures/3329420594",
     surRendezVous: true,
     details: [
@@ -210,6 +216,7 @@ export const vehicles: Vehicle[] = [
   },
   {
     id: "peugeot-streetzone-50-2022",
+    genre: "Scooter",
     marque: "Peugeot",
     modele: "Streetzone 50",
     version: "Scooter 50 cm³",
@@ -220,7 +227,7 @@ export const vehicles: Vehicle[] = [
     cylindree: "50 cm³",
     prix: 1100,
     aDebattre: true,
-    cadrage: "object-contain!",
+    photoEntiere: true,
     annonce: "https://www.leboncoin.fr/ad/motos/3333538528",
     details: [
       ["Type", "Scooter"],

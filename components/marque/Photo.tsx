@@ -11,6 +11,8 @@ export function Photo({
   sizes,
   parallaxe = false,
   position = "",
+  cadrage,
+  entiere = false,
   eager = false,
   placeMonogramme = "top-1/2 left-1/2 w-[125%] -translate-x-1/2 -translate-y-1/2",
   placeLegende = "inset-0 flex items-center justify-center",
@@ -21,6 +23,10 @@ export function Photo({
   parallaxe?: boolean;
   /** Cadrage, ex. object-[50%_70%] */
   position?: string;
+  /** Partie visible quand la photo est recadrée : 0 = haut ou gauche, 100 = bas ou droite */
+  cadrage?: number;
+  /** Photo entière, sans recadrage */
+  entiere?: boolean;
   eager?: boolean;
   /** Position du filigrane et de l'étiquette dans l'emplacement vide */
   placeMonogramme?: string;
@@ -34,7 +40,8 @@ export function Photo({
         fill
         sizes={sizes}
         preload={eager}
-        className={`object-cover ${position} ${parallaxe ? "parallaxe" : ""}`}
+        style={cadrage === undefined ? undefined : { objectPosition: `${cadrage}% ${cadrage}%` }}
+        className={`${entiere ? "object-contain" : "object-cover"} ${position} ${parallaxe ? "parallaxe" : ""}`}
       />
     );
   }

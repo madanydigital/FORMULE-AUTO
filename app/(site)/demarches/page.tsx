@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TriangleAlert } from "lucide-react";
-import { Onglets } from "@/components/demarches/Onglets";
+import { Onglets } from "@/components/ui/Onglets";
 import { ACompleter } from "@/components/marque/ACompleter";
 import { AppelFinal } from "@/components/marque/AppelFinal";
 import { CarteDocument } from "@/components/marque/CarteDocument";
@@ -86,6 +86,7 @@ export default function DemarchesPage() {
           <Titre id="etapes-titre">Les étapes</Titre>
           <div className="mt-9 lg:mt-12">
             <Onglets
+              label="Votre situation"
               onglets={[
                 {
                   id: "vends",

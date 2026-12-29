@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 
 /** Deux onglets à la coupe FA. Au clavier : flèches gauche et droite. */
-export function Onglets({ onglets }: { onglets: { id: string; label: string; contenu: React.ReactNode }[] }) {
+export function Onglets({ label, onglets }: { label: string; onglets: { id: string; label: string; contenu: React.ReactNode }[] }) {
   const [actif, setActif] = useState(onglets[0].id);
   const boutons = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -19,7 +19,7 @@ export function Onglets({ onglets }: { onglets: { id: string; label: string; con
 
   return (
     <>
-      <div role="tablist" aria-label="Votre situation" onKeyDown={clavier} className="grid max-w-xl grid-cols-2 gap-1.5 px-5">
+      <div role="tablist" aria-label={label} onKeyDown={clavier} className="grid max-w-xl grid-cols-2 gap-1.5 px-5">
         {onglets.map((o) => (
           <button
             key={o.id}

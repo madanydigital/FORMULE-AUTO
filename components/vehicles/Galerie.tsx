@@ -7,7 +7,7 @@ import { Photo } from "@/components/marque/Photo";
 const bouton = "grid size-12 place-items-center bg-noir/75 text-white transition-colors hover:bg-rouge";
 
 /** Photos d'une fiche : miniatures, flèches, glissement du doigt, et plein écran au choix (<dialog> natif, touche Échap). */
-export function Galerie({ photos, nom, cadrage }: { photos: string[]; nom: string; cadrage?: string }) {
+export function Galerie({ photos, nom, cadrage, entiere }: { photos: string[]; nom: string; cadrage?: number; entiere?: boolean }) {
   const [n, setN] = useState(0);
   const [plein, setPlein] = useState(false);
   const dialogue = useRef<HTMLDialogElement>(null);
@@ -63,7 +63,7 @@ export function Galerie({ photos, nom, cadrage }: { photos: string[]; nom: strin
       <div className="relative aspect-[4/3] touch-pan-y overflow-hidden bg-carbone" onKeyDown={clavier} {...glissement}>
         <button type="button" onClick={ouvrir} aria-haspopup="dialog" className="absolute inset-0 cursor-zoom-in focus-visible:-outline-offset-4">
           {/* La première photo est cadrée sur le véhicule ; les autres sont montrées entières */}
-          <Photo key={n} src={photos[n]} alt={legende} position={n === 0 ? cadrage : "object-contain!"} sizes="(min-width: 1024px) 720px, 100vw" eager={n === 0} />
+          <Photo key={n} src={photos[n]} alt={legende} cadrage={n === 0 ? cadrage : undefined} entiere={n > 0 || entiere} sizes="(min-width: 1024px) 720px, 100vw" eager={n === 0} />
           <span className="absolute right-0 bottom-0 flex h-11 items-center gap-2.5 bg-noir/75 px-4 text-[0.95rem] font-semibold text-white">
             <Maximize2 aria-hidden className="size-4.5" />
             Plein écran
@@ -112,7 +112,7 @@ export function Galerie({ photos, nom, cadrage }: { photos: string[]; nom: strin
               </button>
             </div>
             <div className="relative min-h-0 flex-1 touch-pan-y" {...glissement}>
-              <Photo key={n} src={photos[n]} alt={legende} position="object-contain!" sizes="100vw" />
+              <Photo key={n} src={photos[n]} alt={legende} entiere sizes="100vw" />
               {fleches}
             </div>
           </div>

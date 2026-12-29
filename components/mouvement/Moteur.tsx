@@ -53,6 +53,8 @@ export function Moteur() {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       const v = volet.current;
       if (!a || !v || a.target || a.origin !== location.origin || a.pathname === location.pathname) return;
+      // Espace administrateur : un outil de travail, sans attente entre les pages
+      if (a.pathname.startsWith("/admin")) return;
       e.preventDefault();
       if (v.dataset.etat === "ferme") return;
       delete v.dataset.etat;

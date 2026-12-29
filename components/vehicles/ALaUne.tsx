@@ -3,19 +3,18 @@ import type { Vehicle } from "@/lib/types";
 import { Photo } from "@/components/marque/Photo";
 import { buttonClasses } from "@/components/ui/Button";
 import { Prix } from "@/components/vehicles/Prix";
-import { photosVehicule } from "@/lib/photos";
 import { caracteristiques } from "@/lib/stock";
 
 /** Véhicule mis en avant sur l'accueil : grande photo, deux vues de détail (photos 2 et 3), prix et fiche. */
 export function ALaUne({ vehicle: v }: { vehicle: Vehicle }) {
   const nom = `${v.marque} ${v.modele}`;
-  const [premiere = null, ...autres] = photosVehicule(v.id);
+  const [premiere = null, ...autres] = v.photos;
   const details = autres.slice(0, 2);
   return (
     <article data-vu className="carte monte sur-noir relative grid bg-noir text-white lg:grid-cols-12">
       <div className={`grid gap-1 lg:col-span-8 ${details.length === 2 ? "grid-cols-2 sm:grid-cols-3" : ""}`}>
         <div className={`relative aspect-[4/3] overflow-hidden ${details.length === 2 ? "col-span-2 sm:row-span-2 lg:aspect-auto lg:min-h-[25.5rem]" : ""}`}>
-          <Photo src={premiere} alt={nom} sizes="(min-width: 1024px) 550px, (min-width: 640px) 67vw, 100vw" position={v.cadrage} />
+          <Photo src={premiere} alt={nom} sizes="(min-width: 1024px) 550px, (min-width: 640px) 67vw, 100vw" cadrage={v.cadrage} entiere={v.photoEntiere} />
           <span aria-hidden className="reflet" />
         </div>
         {details.length === 2 &&

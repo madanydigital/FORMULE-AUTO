@@ -12,14 +12,15 @@ import { StockFiltre } from "@/components/vehicles/StockFiltre";
 import { StockVide } from "@/components/vehicles/StockVide";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { telHref } from "@/lib/format";
-import { stock } from "@/lib/stock";
+import { lireStock } from "@/lib/stock";
 
 export const metadata: Metadata = {
   title: "Acheter un véhicule d’occasion",
   description: "Véhicules d’occasion à vendre chez Formule Auto France, visibles sur place à Villefontaine.",
 };
 
-export default function AcheterPage() {
+export default async function AcheterPage() {
+  const stock = await lireStock();
   return (
     <>
       <EnTetePage
@@ -38,14 +39,11 @@ export default function AcheterPage() {
         <Bord className="bg-noir" ou="40%" />
         <Container className="pt-20 pb-20 lg:pt-32 lg:pb-28">
           <Titre id="stock">Nos véhicules</Titre>
-          {stock.some((v) => v.exemple) && (
-            <p className="mt-5 max-w-xl text-lg text-gris">Exemples pour la mise en page : ces véhicules ne sont pas en vente.</p>
-          )}
           <div className="mt-10 lg:mt-14">
             {stock.length > 0 ? (
               <StockFiltre
                 vehicules={stock.map((v) => ({
-                  donnees: { id: v.id, annee: v.annee, kilometrage: v.kilometrage, carburant: v.carburant, boite: v.boite, prix: v.prix, cylindree: v.cylindree },
+                  donnees: { id: v.id, genre: v.genre, annee: v.annee, kilometrage: v.kilometrage, carburant: v.carburant, boite: v.boite, prix: v.prix },
                   carte: <VehicleCard vehicle={v} />,
                 }))}
               />

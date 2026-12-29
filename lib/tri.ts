@@ -2,7 +2,7 @@ import { formatKm, formatPrice } from "@/lib/format";
 import type { Vehicle } from "@/lib/types";
 
 /** Ce qu'il faut savoir d'un véhicule pour le filtrer et le classer. */
-export type Triable = Pick<Vehicle, "id" | "annee" | "kilometrage" | "carburant" | "boite" | "prix" | "cylindree">;
+export type Triable = Pick<Vehicle, "id" | "genre" | "annee" | "kilometrage" | "carburant" | "boite" | "prix">;
 
 /** Filtres de la page Acheter : ces noms sont aussi ceux de l'adresse (/acheter?carburant=Diesel). */
 export type Filtre = "genre" | "carburant" | "boite" | "prix" | "km" | "tri";
@@ -10,7 +10,7 @@ export type Choix = Record<Filtre, string>;
 type Option = { valeur: string; nom: string };
 
 const DEUX_ROUES = "Moto ou scooter";
-const genre = (v: Triable) => (v.cylindree ? DEUX_ROUES : "Voiture");
+const genre = (v: Triable) => (v.genre === "Voiture" ? "Voiture" : DEUX_ROUES);
 
 const croissant = (champ: "prix" | "kilometrage" | "annee", sens: 1 | -1) => (a: Triable, b: Triable) => {
   const [x, y] = [a[champ], b[champ]];

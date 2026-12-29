@@ -9,17 +9,15 @@ import { Container } from "@/components/ui/Container";
 import { Galerie } from "@/components/vehicles/Galerie";
 import { site } from "@/data/site";
 import { formatPrice, telHref } from "@/lib/format";
-import { photosVehicule } from "@/lib/photos";
-import { caracteristiques, stock } from "@/lib/stock";
+import { caracteristiques, lireStock } from "@/lib/stock";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => stock.map(({ id }) => ({ id }));
+export const generateStaticParams = async () => (await lireStock()).map(({ id }) => ({ id }));
 
 const trouver = async (params: Props["params"]) => {
   const { id } = await params;
-  return stock.find((v) => v.id === id);
+  return (await lireStock()).find((v) => v.id === id);
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -41,7 +39,7 @@ export default async function FichePage({ params }: Props) {
           </Link>
           <div className="mt-4 grid gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <Galerie photos={photosVehicule(v.id)} nom={nom} cadrage={v.cadrage} />
+              <Galerie photos={v.photos} nom={nom} cadrage={v.cadrage} entiere={v.photoEntiere} />
             </div>
             <div className="lg:col-span-5">
               <h1 className="titre text-[2.1rem] sm:text-5xl">{nom}</h1>
@@ -80,9 +78,7 @@ export default async function FichePage({ params }: Props) {
                 </a>
               )}
               <p className="mt-6 text-gris">
-                {v.exemple
-                  ? "Exemple pour la mise en page : ce véhicule n’est pas en vente."
-                  : `${v.surRendezVous ? "Visible sur rendez-vous" : "Visible sur place"} : ${site.address.street}, ${site.address.postalCode} ${site.address.city}.`}
+                {v.surRendezVous ? "Visible sur rendez-vous" : "Visible sur place"} : {site.address.street}, {site.address.postalCode} {site.address.city}.
               </p>
             </div>
           </div>

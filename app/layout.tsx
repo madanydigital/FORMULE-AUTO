@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Saira } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { MobileCallBar } from "@/components/layout/MobileCallBar";
 import { amorce } from "@/components/mouvement/amorce";
 import { Moteur } from "@/components/mouvement/Moteur";
 import { ScriptAmorce } from "@/components/mouvement/ScriptAmorce";
@@ -34,20 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <ScriptAmorce code={`(${amorce.toString()})()`} />
       </head>
-      {/* La marge basse laisse la place à la barre d'appel mobile */}
-      <body className="flex min-h-dvh flex-col bg-noir pb-[calc(var(--barre)+env(safe-area-inset-bottom))] font-sans text-texte antialiased md:pb-0">
-        <a
-          href="#contenu"
-          className="sr-only bg-white px-4 py-3 font-semibold text-noir focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-80"
-        >
-          Aller au contenu
-        </a>
-        <Header />
-        <main id="contenu" tabIndex={-1} className="flex-1 bg-white">
-          {children}
-        </main>
-        <Footer />
-        <MobileCallBar />
+      <body className="bg-noir font-sans text-texte antialiased">
+        {children}
         <Moteur />
       </body>
     </html>

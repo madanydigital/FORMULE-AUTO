@@ -20,9 +20,8 @@ export function photo(nom: PhotoDuSite): string | null {
   return f ? adresse(f) : apercu ? (photosExemple[nom] ?? null) : null;
 }
 
-/** Photos d'un véhicule : <id>-1.jpg, <id>-2.jpg… dans l'ordre des numéros. */
+/** Photos d'un véhicule de départ (data/vehicles.ts) : <id>-1.jpg, <id>-2.jpg… dans l'ordre des numéros. */
 export function photosVehicule(id: string): string[] {
-  if (apercu && photosExemple[id]) return [photosExemple[id]];
   const numero = (f: string) => Number(sansExtension(f).match(/-(\d+)$/)?.[1] ?? NaN);
   return fichiers()
     .filter((f) => sansExtension(f).replace(/-\d+$/, "") === id && !Number.isNaN(numero(f)))
