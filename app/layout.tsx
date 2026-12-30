@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description,
   robots: isLive ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: { type: "website", locale: "fr_FR", siteName: "Formule Auto France", title, description },
+  // Nom sous l’icône de l’écran d’accueil (iPhone). capable: false : le site s’ouvre toujours dans Safari
+  appleWebApp: { capable: false, title: "Formule Auto" },
 };
 
 export const viewport: Viewport = { themeColor: "#020307", colorScheme: "light" };
