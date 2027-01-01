@@ -18,7 +18,8 @@ export const site = {
   leboncoin: "https://www.leboncoin.fr/profile/c4906d28-d383-4f4e-b0e7-df6ec5336fb1/offers",
 
   social: {
-    instagram: "https://www.instagram.com/formuleauto38/",
-    tiktok: "https://www.tiktok.com/@formuleauto38",
+    instagram: "https://www.instagram.com/formuleautofrance/",
+    tiktok: "https://www.tiktok.com/@formuleautofrance",
+    facebook: "https://www.facebook.com/people/Formule-auto-france/61597926196501/",
   },
 };

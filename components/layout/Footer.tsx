@@ -62,6 +62,7 @@ export function Footer() {
             {[
               ["Instagram", site.social.instagram],
               ["TikTok", site.social.tiktok],
+              ["Facebook", site.social.facebook],
               ["Leboncoin", site.leboncoin],
             ].map(([label, href]) => (
               <li key={label}>
